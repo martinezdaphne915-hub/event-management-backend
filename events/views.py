@@ -12,6 +12,7 @@ class EventListCreateView(generics.ListCreateAPIView):
     filterset_fields = [
         'status',
         'location',
+        'category',
         'organizer',
         'start_date',
     ]

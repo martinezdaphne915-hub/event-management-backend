@@ -13,6 +13,7 @@ class EventSerializer(serializers.ModelSerializer):
             'description',
             'image',
             'location',
+            'category',
             'start_date',
             'end_date',
             'capacity',

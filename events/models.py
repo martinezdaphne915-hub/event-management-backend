@@ -19,8 +19,14 @@ class Event(models.Model):
         blank=True,
         null=True
     )
+
     location = models.CharField(max_length=255)
 
+    category = models.CharField(
+       max_length=100,
+       default='General',
+       db_index=True
+)
     start_date = models.DateTimeField()
 
     end_date = models.DateTimeField()
