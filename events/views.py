@@ -1,4 +1,5 @@
-from rest_framework import generics, permissions
+from rest_framework import generics, permissions, status
+from rest_framework.response import Response
 
 from .models import Event
 from .serializers import EventSerializer
@@ -47,3 +48,24 @@ class EventDetailView(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = EventSerializer
     permission_classes = [IsOrganizerOrReadOnly]
 
+class EventCancelView(generics.GenericAPIView):
+    queryset = Event.objects.all()
+    serializer_class = EventSerializer
+    permission_classes = [IsOrganizerOrReadOnly]
+
+    def post(self, request, *args, **kwargs):
+        event = self.get_object()
+
+        if event.status == Event.Status.CANCELLED:
+            return Response(
+                {'detail': 'This event is already cancelled.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        event.status = Event.Status.CANCELLED
+        event.save(update_fields=['status', 'updated_at'])
+
+        return Response(
+            self.get_serializer(event).data,
+            status=status.HTTP_200_OK
+        )
