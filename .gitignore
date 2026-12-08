@@ -21,3 +21,4 @@ staticfiles/
 
 # Operating system
 .DS_Store
+venv_backup/

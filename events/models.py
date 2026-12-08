@@ -13,8 +13,8 @@ class Event(models.Model):
         COMPLETED = 'completed', 'Completed'
 
     title = models.CharField(max_length=255)
-
-       image = models.ImageField(
+    description = models.TextField()
+    image = models.ImageField(
         upload_to='events/',
         blank=True,
         null=True
